@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mohit Jakhar — AI/ML Developer</title>
+<meta name="description" content="AI/ML Developer & Generative AI Engineer. Building intelligent systems, automation workflows, and full-stack web applications."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#070b12;--bg2:#0c1220;--bg3:#111827;
+  --accent:#4f8ef7;--accent2:#7eb3ff;
+  --adim:rgba(79,142,247,0.1);--aborder:rgba(79,142,247,0.25);
+  --text:#eef2ff;--muted:#8896b0;--faint:#1e2d45;
+  --green:#34d399;--amber:#fbbf24;
+  --head:'Bricolage Grotesque',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--head);font-size:16px;line-height:1.7;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,142,247,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+.orb{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0;}
+.o1{width:700px;height:700px;background:rgba(79,142,247,0.07);top:-250px;right:-200px;}
+.o2{width:500px;height:500px;background:rgba(52,211,153,0.04);bottom:10%;left:-150px;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5rem;background:rgba(7,11,18,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--faint);}
+.logo{font-family:var(--mono);font-size:13px;color:var(--accent2);text-decoration:none;letter-spacing:0.04em;}
+.logo em{color:var(--muted);font-style:normal;}
+.navlinks{display:flex;gap:2rem;list-style:none;}
+.navlinks a{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.navlinks a:hover{color:var(--accent2);}
+
+section{position:relative;z-index:1;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 2rem;}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 0 4rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.25);padding:6px 14px;border-radius:3px;margin-bottom:1.75rem;animation:up 0.5s ease both;}
+.dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+
+h1.name{font-family:var(--head);font-size:clamp(3.5rem,8vw,6.5rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em;margin-bottom:1rem;animation:up 0.5s 0.1s ease both;}
+.name .hi{display:block;background:linear-gradient(135deg,#7eb3ff 0%,#4f8ef7 50%,#a78bfa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.role-line{font-family:var(--mono);font-size:15px;color:var(--muted);margin-bottom:1.5rem;animation:up 0.5s 0.2s ease both;}
+.role-line .typed{color:var(--accent2);}
+.cursor{display:inline-block;width:2px;height:0.9em;background:var(--accent2);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite;}
+.desc{font-size:17px;color:var(--muted);max-width:540px;line-height:1.85;margin-bottom:2.5rem;animation:up 0.5s 0.3s ease both;}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;animation:up 0.5s 0.4s ease both;}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:13px 26px;border-radius:6px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:0.06em;text-decoration:none;transition:all 0.2s;}
+.btn-p:hover{background:var(--accent2);transform:translateY(-2px);}
+.btn-o{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--accent2);padding:13px 26px;border-radius:6px;border:1px solid var(--aborder);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:0.06em;text-decoration:none;transition:all 0.2s;}
+.btn-o:hover{background:var(--adim);transform:translateY(-2px);}
+.stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--faint);animation:up 0.5s 0.5s ease both;flex-wrap:wrap;}
+.snum{font-size:2.2rem;font-weight:800;letter-spacing:-0.04em;line-height:1;}
+.slbl{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-top:4px;}
+
+.sec-tag{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:0.5rem;}
+.sec-title{font-family:var(--head);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:2.5rem;}
+.sec-title .d{color:var(--muted);font-weight:400;}
+
+#skills{padding:6rem 0;}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;}
+.sc{background:var(--bg2);border:1px solid var(--faint);border-radius:12px;padding:1.75rem;transition:border-color 0.2s,transform 0.2s;}
+.sc:hover{border-color:var(--aborder);transform:translateY(-3px);}
+.sc-i{font-size:22px;margin-bottom:1rem;}
+.sc h3{font-size:15px;font-weight:700;margin-bottom:1rem;letter-spacing:-0.01em;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-family:var(--mono);font-size:10px;background:var(--bg3);color:var(--muted);border:1px solid var(--faint);padding:4px 9px;border-radius:3px;letter-spacing:0.03em;}
+
+#projects{padding:6rem 0;border-top:1px solid var(--faint);}
+.pg{display:grid;gap:1.25rem;}
+.pc{background:var(--bg2);border:1px solid var(--faint);border-radius:14px;padding:2rem 2.25rem;transition:border-color 0.2s,transform 0.2s;position:relative;overflow:hidden;}
+.pc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:opacity 0.2s;}
+.pc:hover{border-color:var(--aborder);transform:translateY(-3px);}
+.pc:hover::after{opacity:1;}
+.pnum{font-family:var(--mono);font-size:10px;color:var(--accent2);letter-spacing:0.14em;margin-bottom:0.75rem;opacity:0.7;}
+.pc h3{font-size:20px;font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.02em;}
+.pc p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:1.25rem;}
+.pstack{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.25rem;}
+.plinks{display:flex;gap:1.25rem;}
+.pl{font-family:var(--mono);font-size:11px;color:var(--accent2);text-decoration:none;display:inline-flex;align-items:center;gap:5px;letter-spacing:0.06em;transition:color 0.2s;}
+.pl:hover{color:var(--text);}
+
+#certs{padding:6rem 0;border-top:1px solid var(--faint);}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.cc{background:var(--bg2);border:1px solid var(--faint);border-radius:10px;padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:12px;transition:border-color 0.2s;}
+.cc:hover{border-color:var(--aborder);}
+.cc-i{width:34px;height:34px;background:var(--adim);border:1px solid var(--aborder);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.cc h4{font-size:13px;font-weight:700;margin-bottom:2px;}
+.cc span{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.gcat{background:linear-gradient(135deg,rgba(79,142,247,0.07),rgba(52,211,153,0.05));border:1px solid var(--aborder);border-radius:14px;padding:1.75rem 2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.gcat-b{font-size:2.5rem;line-height:1;}
+.gcat h3{font-size:18px;font-weight:700;margin-bottom:4px;}
+.gcat p{font-size:13px;color:var(--muted);}
+.gcat a{color:var(--accent2);text-decoration:none;}
+.gcat a:hover{text-decoration:underline;}
+
+#contact{padding:6rem 0;border-top:1px solid var(--faint);}
+.ci{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.cleft p{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:2rem;}
+.clinks{display:flex;flex-direction:column;gap:0.85rem;}
+.clink{display:flex;align-items:center;gap:12px;color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:12px;transition:color 0.2s;}
+.clink:hover{color:var(--accent2);}
+.ci-icon{width:36px;height:36px;background:var(--bg2);border:1px solid var(--faint);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:border-color 0.2s;}
+.clink:hover .ci-icon{border-color:var(--aborder);}
+.cbox{background:var(--bg2);border:1px solid var(--faint);border-radius:14px;padding:1.75rem;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:2;}
+.cl{display:flex;gap:1rem;}
+.ln{color:var(--faint);user-select:none;min-width:18px;text-align:right;}
+.ck{color:var(--accent2);}
+.cs{color:var(--green);}
+.cb{color:var(--amber);}
+
+footer{padding:2rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--faint);border-top:1px solid var(--faint);position:relative;z-index:1;}
+
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .navlinks{display:none;}
+  .ci{grid-template-columns:1fr;}
+  .stats{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<nav>
+  <a class="logo" href="#"><em>~/</em>mohit-jakhar</a>
+  <ul class="navlinks">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-badge"><div class="dot"></div>Available for freelance</div>
+    <h1 class="name">Mohit<br/><span class="hi">Jakhar</span></h1>
+    <p class="role-line">&gt;&nbsp;<span class="typed" id="typed"></span><span class="cursor"></span></p>
+    <p class="desc">AI/ML Developer and Generative AI Engineer building intelligent systems, automation workflows, and full-stack web applications. Based in Gurgaon, Haryana.</p>
+    <div class="btns">
+      <a href="#projects" class="btn-p">View Projects &rarr;</a>
+      <a href="https://github.com/mohit0630" target="_blank" class="btn-o">GitHub &nearr;</a>
+      <a href="https://www.linkedin.com/in/mohit0630/" target="_blank" class="btn-o">LinkedIn &nearr;</a>
+    </div>
+    <div class="stats">
+      <div><div class="snum">3+</div><div class="slbl">AI Projects</div></div>
+      <div><div class="snum">2</div><div class="slbl">AWS Certs</div></div>
+      <div><div class="snum">14</div><div class="slbl">Destinations on BLL</div></div>
+      <div><div class="snum">92%</div><div class="slbl">Model Accuracy</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="sec-tag reveal">// what i work with</p>
+    <h2 class="sec-title reveal">Technical <span class="d">Skills</span></h2>
+    <div class="sg">
+      <div class="sc reveal"><div class="sc-i">🤖</div><h3>AI &amp; GenAI</h3><div class="tags"><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">Prompt Engineering</span><span class="tag">AI Agents</span><span class="tag">HuggingFace</span><span class="tag">Groq API</span><span class="tag">OpenAI API</span></div></div>
+      <div class="sc reveal"><div class="sc-i">🧠</div><h3>ML / Deep Learning</h3><div class="tags"><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">LSTM</span><span class="tag">RNN</span><span class="tag">Scikit-learn</span><span class="tag">NumPy</span><span class="tag">Pandas</span></div></div>
+      <div class="sc reveal"><div class="sc-i">⚡</div><h3>Automation</h3><div class="tags"><span class="tag">n8n</span><span class="tag">REST APIs</span><span class="tag">Streamlit</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Webhooks</span></div></div>
+      <div class="sc reveal"><div class="sc-i">🌐</div><h3>Web Dev</h3><div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Framer Motion</span><span class="tag">V0.dev</span><span class="tag">Cursor AI</span></div></div>
+      <div class="sc reveal"><div class="sc-i">☁️</div><h3>Cloud</h3><div class="tags"><span class="tag">AWS Lambda</span><span class="tag">S3</span><span class="tag">API Gateway</span><span class="tag">Amplify</span><span class="tag">Azure</span><span class="tag">Hostinger</span></div></div>
+      <div class="sc reveal"><div class="sc-i">💻</div><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">Java</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="sec-tag reveal">// what i've built</p>
+    <h2 class="sec-title reveal">Featured <span class="d">Projects</span></h2>
+    <div class="pg">
+      <div class="pc reveal">
+        <p class="pnum">01 &mdash; AI AUTOMATION</p>
+        <h3>Invoice Intelligence System</h3>
+        <p>End-to-end AI invoice processing using LangChain and RAG pipelines to extract, classify, and summarize structured data from unstructured documents. Integrated n8n for downstream workflow automation and vector store embeddings for semantic search.</p>
+        <div class="pstack"><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">Vector Store</span></div>
+        <div class="plinks"><a href="https://github.com/mohit0630/invoice-intelligence-system" target="_blank" class="pl">⌥ GitHub</a></div>
+      </div>
+      <div class="pc reveal">
+        <p class="pnum">02 &mdash; CONVERSATIONAL AI</p>
+        <h3>AI Sales Call Intelligence</h3>
+        <p>AI-powered sales call analysis platform that transcribes conversations, detects sentiment and objections, and generates structured coaching recommendations. Automated post-call CRM reporting via n8n with custom prompt engineering for next-step summaries.</p>
+        <div class="pstack"><span class="tag">LLMs</span><span class="tag">NLP</span><span class="tag">Sentiment Analysis</span><span class="tag">Python</span><span class="tag">n8n</span></div>
+        <div class="plinks"><a href="https://github.com/mohit0630/AI-sales-call-intelligence" target="_blank" class="pl">⌥ GitHub</a></div>
+      </div>
+      <div class="pc reveal">
+        <p class="pnum">03 &mdash; FULL-STACK + AI &nbsp;&middot;&nbsp; FEATURED</p>
+        <h3>Been Like Local — Offbeat Travel Platform</h3>
+        <p>Production-ready Next.js travel platform covering 14 offbeat Indian destinations. AI tools include Packing List Generator, Safety Checker, Budget Calculator, and TripRecommender chatbot — all powered by Groq API (Llama 3.1). Real-time weather via Open Meteo API with immersive Framer Motion UI.</p>
+        <div class="pstack"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Groq API</span><span class="tag">Llama 3.1</span><span class="tag">Open Meteo API</span><span class="tag">Framer Motion</span></div>
+        <div class="plinks">
+          <a href="https://been-like-local.vercel.app/" target="_blank" class="pl">↗ Live Demo</a>
+          <a href="https://github.com/mohit0630" target="_blank" class="pl">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <p class="sec-tag reveal">// credentials</p>
+    <h2 class="sec-title reveal">Certifications <span class="d">&amp; Achievements</span></h2>
+    <div class="cg">
+      <div class="cc reveal"><div class="cc-i">☁</div><div><h4>AWS Certified Cloud Practitioner</h4><span>Amazon Web Services</span></div></div>
+      <div class="cc reveal"><div class="cc-i">🏗</div><div><h4>AWS Cloud Solutions Architect</h4><span>Amazon Web Services</span></div></div>
+      <div class="cc reveal"><div class="cc-i">🤖</div><div><h4>Generative AI with LangChain &amp; HuggingFace</h4><span>Krish Naik</span></div></div>
+      <div class="cc reveal"><div class="cc-i">🔬</div><div><h4>Introduction to Artificial Intelligence</h4><span>IBM · Coursera</span></div></div>
+      <div class="cc reveal"><div class="cc-i">☕</div><div><h4>Object-Oriented Programming in Java</h4><span>UC San Diego · Coursera</span></div></div>
+    </div>
+    <div class="gcat reveal">
+      <div class="gcat-b">🏆</div>
+      <div>
+        <h3>GCAT 2025 — Google Cloud AI Track</h3>
+        <p>Selected for GCAT 2025 and contributed to IEEE-backed research work. &nbsp;<a href="https://www.linkedin.com/posts/mohit0630_gcat2025-ieee-researchpaper-activity-7401142840610742272-ov1v" target="_blank">View Post ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="sec-tag reveal">// let's connect</p>
+    <h2 class="sec-title reveal">Get In <span class="d">Touch</span></h2>
+    <div class="ci">
+      <div class="cleft reveal">
+        <p>Open to freelance projects, collaborations, and full-time opportunities in AI/ML and Generative AI. Building with n8n, LangChain, and Next.js.</p>
+        <div class="clinks">
+          <a href="mailto:mohitjakhar3006@gmail.com" class="clink"><div class="ci-icon">✉</div>mohitjakhar3006@gmail.com</a>
+          <a href="https://github.com/mohit0630" target="_blank" class="clink"><div class="ci-icon">⌥</div>github.com/mohit0630</a>
+          <a href="https://www.linkedin.com/in/mohit0630/" target="_blank" class="clink"><div class="ci-icon">in</div>linkedin.com/in/mohit0630</a>
+          <a href="tel:+916367083114" class="clink"><div class="ci-icon">📞</div>+91-6367083114</a>
+        </div>
+      </div>
+      <div class="cbox reveal">
+        <div class="cl"><span class="ln">1</span><span><span class="cb">{</span></span></div>
+        <div class="cl"><span class="ln">2</span><span>&nbsp;&nbsp;<span class="ck">"name"</span>: <span class="cs">"Mohit Jakhar"</span>,</span></div>
+        <div class="cl"><span class="ln">3</span><span>&nbsp;&nbsp;<span class="ck">"role"</span>: <span class="cs">"AI/ML Developer"</span>,</span></div>
+        <div class="cl"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="ck">"location"</span>: <span class="cs">"Gurgaon, Haryana"</span>,</span></div>
+        <div class="cl"><span class="ln">5</span><span>&nbsp;&nbsp;<span class="ck">"available"</span>: <span style="color:#34d399">true</span>,</span></div>
+        <div class="cl"><span class="ln">6</span><span>&nbsp;&nbsp;<span class="ck">"focus"</span>: <span class="cb">[</span></span></div>
+        <div class="cl"><span class="ln">7</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">"LangChain"</span>, <span class="cs">"n8n"</span>,</span></div>
+        <div class="cl"><span class="ln">8</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">"Next.js"</span>, <span class="cs">"RAG"</span></span></div>
+        <div class="cl"><span class="ln">9</span><span>&nbsp;&nbsp;<span class="cb">]</span>,</span></div>
+        <div class="cl"><span class="ln">10</span><span>&nbsp;&nbsp;<span class="ck">"chai"</span>: <span style="color:#34d399">true</span></span></div>
+        <div class="cl"><span class="ln">11</span><span><span class="cb">}</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Built by Mohit Jakhar &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; Gurgaon, Haryana</footer>
+
+<script>
+const roles=["AI/ML Developer","Generative AI Engineer","n8n Automation Builder","Full-Stack Developer"];
+let ri=0,ci=0,del=false;
+const el=document.getElementById('typed');
+function type(){
+  const cur=roles[ri];
+  if(!del){el.textContent=cur.slice(0,ci+1);ci++;if(ci===cur.length){del=true;setTimeout(type,1800);return;}}
+  else{el.textContent=cur.slice(0,ci-1);ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;}}
+  setTimeout(type,del?45:85);
+}
+setTimeout(type,900);
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*70);obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
